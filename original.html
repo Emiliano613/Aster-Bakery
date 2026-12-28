@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Aster Bakery · Un pequeño universo de dulzura</title>
   <meta name="claude:search"
-    content="Sitio web de Aster Bakery, una repostería artesanal con conejitos café y blanco y estrellas rosas. Tiene un conejito repostero en 3D que sigue el cursor, catálogo de galletas gourmet con fotos y precios, video de la mascota, galería, formulario de pedidos por WhatsApp y enlace directo a WhatsApp. Conejitos caminan por la parte inferior; fondo de lunares y estrellas. Estética kawaii y boutique en tonos crema, chocolate y rosa pastel.">
+    content="Sitio web de Aster Bakery, una repostería artesanal con conejitos café y blanco y estrellas rosas. Tiene un conejito repostero en 3D que sigue el cursor, catálogo de galletas gourmet con fotos y precios, video de la mascota, galería, vitrina de galletas en 3D que se giran, torre de galletas que se arma al deslizar, caja 3D para armar tu pedido, formulario de pedidos por WhatsApp y enlace directo a WhatsApp. Conejitos caminan por la parte inferior; fondo de lunares y estrellas. Estética kawaii y boutique en tonos crema, chocolate y rosa pastel.">
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..900,100&family=Figtree:wght@400;500;700&display=swap">
   <style>
@@ -947,6 +947,111 @@
         scroll-behavior: auto;
       }
     }
+    /* ===== Vitrina, torre y caja en 3D ===== */
+    #vitrina, #torre, #caja { isolation: isolate; }
+    #vitrina canvas, #torre canvas, #caja canvas { display: block; width: 100%; height: 100%; }
+    .thb { background-repeat: no-repeat; border-radius: 50%; display: block; flex: none; }
+
+    #vitrina {
+      --vc: #7d1f2b; --vt: #FFF9F3;
+      background: var(--vc); color: var(--vt);
+      height: max(100svh, 700px); max-height: 1000px;
+      padding: 84px 6vw 100px;
+      display: flex; flex-direction: column;
+      overflow: hidden; transition: background-color .9s, color .6s;
+    }
+    #vitrina .nm {
+      font-size: min(15.5vw, 30vh, 16rem); font-weight: 900; line-height: .9;
+      letter-spacing: -.035em; text-align: center; white-space: nowrap; margin: 0 -4vw;
+    }
+    #vitrina .st3 { position: absolute; inset: 0; z-index: 1; cursor: grab; touch-action: pan-y; }
+    #vitrina .st3:active { cursor: grabbing; }
+    #vitrina .st3 img { position: absolute; left: 50%; top: 45%; width: min(60vw, 380px); transform: translate(-50%, -50%); border-radius: 50%; aspect-ratio: 1; object-fit: cover; }
+    #vitrina .in3 {
+      margin-top: auto; position: relative; z-index: 2; pointer-events: none;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 24px;
+    }
+    #vitrina .in3 > * { pointer-events: auto; }
+    #vitrina .ds { max-width: 30ch; }
+    #vitrina .ds small { display: block; margin-top: 8px; opacity: .85; font-size: .85rem; }
+    #vitrina .ths { display: flex; gap: 6px; }
+    #vitrina .ths button { padding: 3px; border: 2px solid transparent; border-radius: 50%; background: none; cursor: pointer; transition: transform .3s, border-color .3s; }
+    #vitrina .ths button:hover { transform: translateY(-4px); }
+    #vitrina .ths [aria-pressed=true] { border-color: var(--vt); }
+    #vitrina .ths .thb { width: 52px; height: 52px; }
+    #vitrina .by { justify-self: end; display: flex; align-items: center; gap: 20px; }
+    #vitrina .by b { font: 800 2.4rem/1 var(--d); }
+    #vitrina .by .btn { background: var(--vt); color: var(--vc); border-color: var(--vt); transition: background-color .6s, color .6s, transform .3s; }
+    #vitrina .by .btn:before { display: none; }
+
+    #torre { background: var(--rp); padding: 0; height: 420vh; }
+    #torre .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+    #torre .st3 { position: absolute; inset: 0; }
+    #torre .tx {
+      position: absolute; z-index: 1; left: max(6vw, calc(50vw - 590px)); top: 50%;
+      transform: translateY(-50%); width: min(40vw, 480px);
+    }
+    #torre ol { list-style: none; margin: 28px 0 30px; padding: 0; }
+    #torre li { display: flex; justify-content: space-between; font: 700 1.25rem/1.75 var(--d); opacity: .38; transition: opacity .35s, transform .35s; }
+    #torre li.on { opacity: 1; transform: translateX(8px); }
+    #torre .btn, #caja .go { background: var(--ch); color: var(--cr); }
+    #torre .btn:before { background: var(--cr); }
+    #torre .btn:hover { color: var(--ch); }
+
+    #caja { background: var(--cf); color: var(--cr); overflow: hidden; }
+    #caja .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 4vw; align-items: center; }
+    #caja .wrap > * { min-width: 0; }
+    #caja .st3 { height: min(82vh, 700px); margin-left: -6vw; }
+    #caja .hd { margin-bottom: 22px; }
+    #caja .hd p { color: var(--rs); }
+    #caja ul { list-style: none; margin: 0; padding: 0; }
+    #caja li { display: grid; grid-template-columns: 44px 1fr auto auto; gap: 14px; align-items: center; padding: 7px 0; border-bottom: 1px solid rgba(255, 249, 243, .22); }
+    #caja li .thb { width: 44px; height: 44px; }
+    #caja li b { font: 700 1.1rem/1.2 var(--d); }
+    #caja .qt { display: flex; align-items: center; }
+    #caja .qt button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: inherit; font: 700 1.5rem/1 var(--b); cursor: pointer; }
+    #caja .qt button:hover:not(:disabled) { background: rgba(255, 249, 243, .16); }
+    #caja .qt button:disabled { opacity: .3; cursor: default; }
+    #caja .qt output { min-width: 1.4ch; text-align: center; font-weight: 700; }
+    #caja .tt { display: flex; justify-content: space-between; align-items: center; margin: 18px 0; }
+    #caja .tt strong { font: 800 2.2rem/1 var(--d); }
+    #caja .tt button { border: 0; background: none; color: inherit; font: 500 .95rem var(--b); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; min-height: 44px; padding: 0; }
+    #caja .go { background: var(--rp); border-color: var(--rp); color: var(--ch); }
+    #caja .go:hover { color: var(--cr); }
+    #caja .go:disabled { opacity: .5; pointer-events: none; }
+    #caja .nt { margin-top: 14px; font-size: .9rem; color: var(--rs); }
+
+    .no3d #torre { height: auto; }
+    .no3d #torre .pin { position: static; height: auto; padding: 90px 6vw; }
+    .no3d #torre .tx { position: static; transform: none; width: auto; }
+    .no3d #caja .wrap { grid-template-columns: 1fr; }
+    .no3d #caja .st3, .no3d #torre .st3 { display: none; }
+
+    @media (max-width: 860px) {
+      #vitrina { height: max(100svh, 640px); max-height: 860px; padding-bottom: 84px; }
+      #vitrina .nm { font-size: min(18vw, 7.4rem); }
+      #vitrina .in3 { grid-template-columns: 1fr auto; gap: 14px; }
+      #vitrina .ds { grid-column: 1/-1; max-width: 38ch; font-size: 1rem; line-height: 1.45; }
+      #vitrina .ths { grid-column: 1/-1; justify-content: space-between; gap: 0; }
+      #vitrina .ths .thb { width: 38px; height: 38px; }
+      #vitrina .by { grid-column: 1/-1; justify-self: stretch; justify-content: space-between; }
+      #vitrina .by b { font-size: 2rem; }
+      #torre { height: 380vh; }
+      #torre .tx { left: 6vw; right: 6vw; width: auto; top: 84px; bottom: 84px; transform: none; display: flex; flex-direction: column; }
+      #torre h2 { font-size: 2.2rem; }
+      #torre ol { margin: 14px 0 0; position: relative; height: 2.2rem; }
+      #torre li { position: absolute; inset: 0; font-size: 1.35rem; opacity: 0; justify-content: flex-start; gap: 12px; }
+      #torre li.on { opacity: 0; transform: none; }
+      #torre li.now { opacity: 1; }
+      #torre .btn { margin-top: auto; align-self: center; }
+      .no3d #torre ol { height: auto; margin-bottom: 20px; }
+      .no3d #torre li { position: static; opacity: 1; }
+      #caja .wrap { grid-template-columns: 1fr; gap: 8px; }
+      #caja .st3 { height: 104vw; max-height: 60svh; margin: 0 -6vw; }
+      #caja .go { width: 100%; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { #torre { height: auto; } }
+
   </style>
 </head>
 
@@ -986,6 +1091,7 @@
       <a href="#repostero">Repostero</a>
       <a href="#mundo">Universo</a>
       <a href="#gal">Galería</a>
+      <a href="#caja">Arma tu caja</a>
       <a href="#pedidos">Pedidos</a>
     </div>
     <a class="btn p" href="#pedidos" style="padding:10px 20px;font-size:.72rem">Pedir</a>
@@ -1022,6 +1128,16 @@
     </div>
   </section>
 
+  <section id="vitrina" aria-label="Vitrina de galletas en 3D">
+    <h2 class="nm" id="vn" aria-live="polite">Red Velvet</h2>
+    <div class="st3" id="v3"></div>
+    <div class="in3">
+      <div class="ds"><span id="vd"></span><small>Arrastra la galleta para girarla.</small></div>
+      <div class="ths" id="vh"></div>
+      <div class="by"><b id="vp"></b><button class="btn" id="vb" type="button">Pedir esta</button></div>
+    </div>
+  </section>
+
   <section id="productos">
     <div class="wrap">
       <div class="hd">
@@ -1029,6 +1145,17 @@
         <p>Elige tu galleta favorita y pídela por WhatsApp.</p>
       </div>
       <div id="gr"></div>
+    </div>
+  </section>
+
+  <section id="torre">
+    <div class="pin">
+      <div class="st3" id="t3"></div>
+      <div class="tx">
+        <h2>Siete galletas, una sola torre.</h2>
+        <ol id="tl"></ol>
+        <button class="btn" id="tb" type="button"></button>
+      </div>
     </div>
   </section>
 
@@ -1068,6 +1195,22 @@
     </div>
   </section>
 
+  <section id="caja">
+    <div class="wrap">
+      <div class="st3" id="c3"></div>
+      <div>
+        <div class="hd">
+          <h2>Arma tu caja.</h2>
+          <p>Elige hasta seis galletas y míralas caer en su lugar. Te dejamos una combinación para empezar.</p>
+        </div>
+        <ul id="cl"></ul>
+        <div class="tt"><strong id="ct" aria-live="polite"></strong><button type="button" id="cv0">Vaciar la caja</button></div>
+        <button class="btn go" id="cg" type="button">Pedir esta caja</button>
+        <p class="nt">La caja en 3D es ilustrativa. Confirmamos la presentación y la entrega por WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="pedidos">
     <div class="wrap">
       <div>
@@ -1098,6 +1241,7 @@
         <a href="#productos">Delicias</a>
         <a href="#repostero">Repostero</a>
         <a href="#gal">Galería</a>
+        <a href="#caja">Arma tu caja</a>
         <a href="#pedidos">Pedidos</a>
       </div>
       <div>
@@ -1821,6 +1965,385 @@
       const l = $('#ld');
       l && l.remove();
     }, 6000);
+  </script>
+  <script>
+  // ===== Vitrina, torre y caja en 3D. Los precios y textos salen de PRODUCTS. =====
+  {
+    // Contorno (r), centro (c), proporción (k) y relieve (h) de cada galleta, trazados de sus fotos.
+    const SHAPE = {"cookie":{"c":[0.5111,0.4922],"k":1.119,"r":[353,350,346,343,342,338,330,318,309,304,305,306,307,310,315,319,320,320,318,316,314,313,315,316,317,319,320,323,328,333,337,339,341,344,346,349,350,348,342,339,338,340,339,337,334,330,328,325,321,319,317,316,314,314,314,315,315,317,318,320,319,318,318,319,320,320,322,326,335,345,351,354],"h":"data:image/webp;base64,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"},"cookie2":{"c":[0.5189,0.5078],"k":1.108,"r":[393,394,391,384,375,367,365,367,373,377,376,372,364,356,346,340,338,342,349,356,361,364,364,363,362,363,364,365,366,365,362,360,361,369,382,391,396,396,396,393,389,384,380,379,380,379,375,370,367,364,360,355,353,354,357,359,359,358,354,351,348,348,351,358,366,371,374,376,379,382,386,390],"h":"data:image/webp;base64,UklGRtoHAABXRUJQVlA4IM4HAADQNQCdASqAAIAAPp1InEslpCKhp5RL6LATiWkAFlCx/uM+L7pREXuR2n+DodZ7SlQBoEvfo+LR1XFuzoaii3VfwSblv8pZ5Z14I9hoYxtPozK9pjDyaPYpxE3SpcZtiz0MV1RuWQPyWP5KgqCFr9/oFzV0EBqp4GlZKfX6FDwxBkEcZw8Fgl9E+WWgLvfn5KgBm+mJZaL+B1jTK0Z6EfrEHuEHQq5AlV2d/DxtSO9s/fbhXoV9DZLkYecWHuxZyPLuRdODtNvARjAbbWjSA7Q8Y50gVtdmoye2DdpPJmLiuS/Tp139KHYJyv+9V/+BT6Rp3/rMPHDS/Sv76WBBC1J7uHiGtTLqOQ+yVntOg1SEJMQv9fUvPZ7U4ng5s/mhUGkBabt+yDpk68LWBa5mwDRWhCEZneSYNjx0Tmdp+noD0vVIveAPoZR+JX2vi75I0vgK3x3Lg9Tjgze3WALgohcuUDJ+0gOUuQajOlCsfcSwlP9QfL/vvNTax7jZwZL393W82vMVVLcBq2eJQeFoIq6GR1blM2Zpba7ry5vN677/X58g9tFF9p1j2iOYl8MoiRKG0ezj2lmYAP77/iRQvJReploWKDujMId81JKhxhW3WMrglCJX0ipqScy0mQ4V3m8GejJ3j/yMWRNtnKikxjwt2Rkd32OZAVOd3FQ2tUDh2nePI/4XF9mvwrcGS+r7zp6l2Q9LbgizqruI+g2pDfFDR/8VGrTmpitTtmVMWvy/THTcStjgWtupt3hjuDVEa7TiWbYvwLDM6uivdwvU4bbljs0pF7Bk9J4yb/SZ8Ur2HRJ4HVBf0IRENC9FlmezZ3hqsrntRW5jglca9EuO28y4TOd4nuj4O8ifrgWUH2n8bd4LCRD2oWdxT05nPAQfnQHAh2najy1p5sA9xoL9JGmMacf0gRjxpyHA1ol7bFCRsUhruEf7io21PhuSOLF6m7mBULqWdzu/MvfZPrYNEbFyvw85KPmv3xfiCnzg5gYUr8N+M4HhGtttS8HSwipsnr+1ziqhxiLe6Z80BmOzqiqnCEhOSuE3M9Sadk9boJIFl3jtqd0TVbl31EgWBefzBL/PnehCiTR3Cr95TN+Ts+TQMWi1gQWzphBuyO6T1dheG8A2MrRC+N68b7mUGLvySGSQdr1/oo3u3lbyr2vA5/xkYWz5aHdGCT97FrLrnIhnCLItJV8AZdP+CFHA5gtDbR/NG6afTP6QyHcbvPOSHOofS4tz0G3a+W4Oo/OtsMg1wwwOtfdmVOjQ9ROZcD7mtgjQbYcKSh5AGGFam1GH9+nANZX5qnbEpVsuqzY8LGlCE+GGHfwfTEcobaymG7KHZB+EXa2O56Y+7HG+Op4vySxMOykOSFQDnpdjyaXqRiEvo8A3r19r6zSfO75/buyG7mpiQJjqRDArNkrXtafy64G+GdyXbFEUalNJhqY96TTRzAh1hCkoNGOP/UJlshusgDdEjq4FC/yIwTO8opZ+LJXushsYVx96HAXnjkLmChIvIJU6407HKrr09bYewNR/B4/Fg7Rfb22YvI4G4l/CcxyI54LwpFYOaqWyb5ZCOz+hZkUWPKMNrgWj6l2Q7S44XxoOzmprW2YofJR75sPi2EDzMhYwAvtsElphnJtLLMYPA7NoWW3SSigUJJpb3Hz/hwLMChZOvWsKlfZh/kzUU3r4mlA4WyvHjYKV2QKfxaY/DfBHW1CKhsRXXuZswsfn2crgJDPAYP8LefItmZZt32Sf9c0yph5aKo2MgqNFJqc2FpDV73H0vebV5NEbWz1KX7JkeIMjfdSvtuqkoFZbV++1jkL8B54fr+4Jd0iqP7A2xBggx+lfCGnunns+IxbXfWo9AQjrYzaYzCrznkK7UURoXMpkJbn3Y054tuFs/KFraKzDy+5cztLvyRgvwhEoK9RIvzSW9T/1Pj0B9RCTFSCFr8XTlKscx22D7fiL9UgeLRwDYPY+/RyzJ4w9zwL8ir40tf2sqAqgMQBxLfdqO3Flmx2ozu1a52N6BAz05fb/JXEQRMTRVzROEvjQji0qfn+PCnPaOOBHgWECmhZky7X3hsd/45Byf+qUkSITtmCQKN4wM1YqtlXZ+KXWlNjAWcfKuoWtJb/COPcer/A90YwtKYPdHAcXW8GonQTR6fQ/dSqfDTBSt/QCMvOIDuTcfUWdFoYWzpagb67ykBqHH5E15jg55pgEYdjniaJYcIh9+QZEIS0LFSORf80s3d3bieZM9BMewoJ+eQS+vG9EbAfC3NY5eTspIRimwI0NpYjXNJ+TInWzBDt6hkwYR+kPsrN1ed+fGEqJDeUH6aJj5otOVvm5MAAXTzEE5pCzUYPj1DpGVnUdohVf5biKDtFi2oNwKQi3iESzz5TmP+GpE9uZ0I5Zv4Kbw1h7UBBlrwxsLcQ7TzFAGLUDV8UqxTCqLfqzY2j3bbeuc7MbcnaRJ77wZ6eQTbn9l0ctuYDHeL1nja9dtCH2UsG1XY6aPXPDuaDkcXKBgbr3kt9DY+YXMGtBHwJOCTktL26OTGOT7s4sbaeA1o7CJu6YVzi+iEhkGiY+ioMM1hC9ZoADag5Nn3o9WF4vMDLp7zYrtbJ+bhwjJjlBYrBpvBJkHbwzPGWshPejzAh8QwfqRsmeSuuoDm+jfpUBE4A7eMV38I4AAAA="},"cookie3":{"c":[0.5033,0.5478],"k":1.149,"r":[370,375,382,388,389,384,378,371,366,361,356,352,349,346,343,340,336,333,331,330,331,333,337,341,345,349,352,355,356,356,357,359,363,367,373,378,380,378,373,366,360,354,350,344,339,336,336,336,336,335,331,328,326,325,326,330,335,339,343,345,346,346,347,347,349,351,357,363,369,372,372,370],"h":"data:image/webp;base64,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"},"cookie4":{"c":[0.5244,0.5078],"k":1.014,"r":[392,393,397,402,408,410,410,406,402,399,396,395,392,389,384,380,378,380,383,386,389,392,396,397,398,396,396,397,398,399,400,401,403,402,399,395,392,389,385,381,379,381,382,385,385,385,382,380,378,380,381,382,381,381,383,385,382,376,369,367,369,371,371,370,370,371,373,375,377,383,389,392],"h":"data:image/webp;base64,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"},"cookie5":{"c":[0.5044,0.5122],"k":1.094,"r":[381,385,388,390,391,391,390,387,380,368,357,350,350,351,351,350,349,350,352,355,357,358,359,361,365,368,372,376,381,383,382,379,379,380,382,383,384,384,382,381,378,375,369,366,365,365,363,361,360,361,361,359,355,347,338,331,326,326,330,337,347,359,366,369,368,367,367,368,371,373,375,378],"h":"data:image/webp;base64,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"},"cookie6":{"c":[0.5011,0.4822],"k":1.078,"r":[400,402,402,398,394,391,391,391,391,390,387,385,383,381,379,376,373,371,371,374,377,378,377,377,379,383,386,390,393,397,402,407,411,411,409,406,404,403,401,400,399,397,394,391,388,385,381,377,374,372,370,369,370,372,374,374,373,371,370,370,370,372,375,376,374,371,370,372,377,383,389,395],"h":"data:image/webp;base64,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"},"cookie7":{"c":[0.5189,0.4811],"k":1.071,"r":[352,355,356,353,346,335,326,321,319,319,318,317,319,324,330,332,332,330,330,329,330,333,337,340,344,348,354,357,358,357,357,356,356,357,357,356,355,355,355,353,349,347,351,358,362,359,350,341,334,330,330,332,333,333,331,327,325,324,323,319,315,314,319,327,332,334,333,333,336,339,344,348],"h":"data:image/webp;base64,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"}};
+    const LOOK = {
+      cookie: ['#7d1f2b', '#FFF9F3', .2, [['crumb', 0xa3242f], ['puck', 0x2a1c1a], ['block', 0xfbefd6]]],
+      cookie2: ['#f6d9a4', '#492719', .24, [['crumb', 0xd99a4a], ['block', 0xfdf3d8], ['crumb', 0xe9b56c]]],
+      cookie3: ['#e6a562', '#492719', .16, [['stick', 0x8a4a22], ['crumb', 0xf4cf9a], ['stick', 0x9c5a2c]]],
+      cookie4: ['#f49a92', '#492719', .22, [['puffy', 0xf5a3c7], ['block', 0xfdf3d8], ['puffy', 0xffffff]]],
+      cookie5: ['#bfe3f2', '#492719', .2, [['sprinkle', 0xe8413a], ['sprinkle', 0xffc21c], ['sprinkle', 0x35a7e0], ['sprinkle', 0xf06ba8], ['sprinkle', 0x4fb24a]]],
+      cookie6: ['#492719', '#FFF9F3', .08, [['star', 0xffffff], ['chip', 0x2e1710], ['star', 0xf3afc1]]],
+      cookie7: ['#2a1510', '#FFF9F3', .16, [['chip', 0x5a2f1e], ['block', 0x7a4529], ['puck', 0x1d1210]]]
+    };
+    const IT = PRODUCTS.filter(p => SHAPE[p.photo]).map(p => ({
+      ...p, short: p.name.replace('Galleta ', ''), n: +p.price.replace(/\D/g, ''), s: SHAPE[p.photo], l: LOOK[p.photo]
+    }));
+    const sum = a => a.reduce((t, p) => t + p.n, 0);
+    const thumb = p => {
+      const z = 1000 / (2 * Math.min(...p.s.r)) * 1.0, q = c => ((c * z - .5) / (z - 1) * 100).toFixed(1) + '%';
+      return `<span class="thb" style="background-image:url(${IMG[p.photo]});background-size:${(z * 100).toFixed(0)}%;background-position:${q(p.s.c[0])} ${q(p.s.c[1])}"></span>`;
+    };
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const small = innerWidth < 861;
+
+    // --- Motor compartido: un solo contexto WebGL dibuja las tres escenas ---
+    let R = null;
+    try {
+      if (window.THREE) {
+        R = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        R.outputEncoding = THREE.sRGBEncoding;
+        R.shadowMap.enabled = true;
+        R.shadowMap.type = THREE.PCFSoftShadowMap;
+        R.setPixelRatio(1);
+        R.setScissorTest(true);
+      }
+    } catch (e) { R = null; }
+    if (!R) document.documentElement.classList.add('no3d');
+
+    const views = [];
+    function view(box, tick, resize) {
+      const c = document.createElement('canvas'), v = { box, c, x: c.getContext('2d'), on: false, tick, w: 0, h: 0 };
+      box.appendChild(c);
+      v.sc = new THREE.Scene();
+      v.cam = new THREE.PerspectiveCamera(30, 1, .1, 80);
+      v.sc.add(new THREE.HemisphereLight(0xffffff, 0xf1d9cc, .72));
+      const k = v.key = new THREE.DirectionalLight(0xfff3e2, .62);
+      k.position.set(-4, 8, 5);
+      k.castShadow = true;
+      k.shadow.mapSize.set(1024, 1024);
+      k.shadow.radius = 5;
+      k.shadow.bias = -.0015;
+      k.shadow.normalBias = .03;
+      Object.assign(k.shadow.camera, { left: -6, right: 6, top: 7, bottom: -6, near: 1, far: 24 });
+      v.sc.add(k, k.target);
+      const fit = () => {
+        const d = Math.min(devicePixelRatio || 1, small ? 2 : 1.75), W = box.clientWidth, H = box.clientHeight;
+        if (!W || !H) return;
+        v.w = c.width = Math.round(W * d); v.h = c.height = Math.round(H * d);
+        v.cam.aspect = W / H;
+        resize(v.cam, W, H);
+        v.cam.updateProjectionMatrix();
+        const s = R.getSize(new THREE.Vector2());
+        if (v.w > s.x || v.h > s.y) R.setSize(Math.max(v.w, s.x), Math.max(v.h, s.y), false);
+        v.dirty = true;
+      };
+      v.fit = fit;
+      const ro = new ResizeObserver(fit); ro.observe(box);
+      const vo = new IntersectionObserver(e => { v.on = e[e.length - 1].isIntersecting; }, { rootMargin: '80px' }); vo.observe(box);
+      views.push(v);
+      return v;
+    }
+    let last = 0;
+    function frame(now) {
+      requestAnimationFrame(frame);
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      for (const v of views) {
+        if (!v.on || !v.w) continue;
+        v.tick(dt, now / 1000);
+        R.setViewport(0, 0, v.w, v.h); R.setScissor(0, 0, v.w, v.h);
+        R.render(v.sc, v.cam);
+        v.x.clearRect(0, 0, v.w, v.h);
+        v.x.drawImage(R.domElement, 0, R.domElement.height - v.h, v.w, v.h, 0, 0, v.w, v.h);
+      }
+    }
+
+    // --- Galleta 3D: la foto real sobre una malla con su contorno y relieve ---
+    const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+    async function bake(p) {
+      const [ph, hi] = await Promise.all([load(IMG[p.photo]), load(p.s.h)]);
+      const hc = document.createElement('canvas'); hc.width = hc.height = 128;
+      const hx = hc.getContext('2d', { willReadFrequently: true }); hx.drawImage(hi, 0, 0, 128, 128);
+      const px = hx.getImageData(0, 0, 128, 128).data;
+      const at = (u, v) => {
+        const x = clamp(u * 127, 0, 126.99), y = clamp(v * 127, 0, 126.99), i = x | 0, j = y | 0, a = x - i, b = y - j, g = (m, n) => px[(n * 128 + m) * 4] / 255;
+        return (g(i, j) * (1 - a) + g(i + 1, j) * a) * (1 - b) + (g(i, j + 1) * (1 - a) + g(i + 1, j + 1) * a) * b;
+      };
+      const { r, c, k } = p.s, N = r.length, A = small ? 108 : 144, T = small ? 40 : 54, S = 12, amp = p.l[2];
+      const rad = i => { const f = i / A * N, a = Math.floor(f), t = f - a; return (r[a % N] * (1 - t) + r[(a + 1) % N] * t) / 1000; };
+      let mx = 0; for (let i = 0; i < A; i++) mx = Math.max(mx, Math.abs(Math.cos(i / A * 6.28319) * rad(i)));
+      const P = [], U = [], I = [], rows = T + S + 2;
+      for (let j = 0; j < rows; j++) for (let i = 0; i <= A; i++) {
+        const a = i / A * Math.PI * 2, q = rad(i % A), ca = Math.cos(a), sa = Math.sin(a);
+        let t, f, y;
+        if (j <= T) { // cara de arriba
+          t = f = j / T;
+          y = .15 + .13 * (1 - Math.pow(t, 3.2)) + at(c[0] + ca * q * t, c[1] + sa * q * t) * amp * clamp((1 - t) * 7);
+        } else if (j <= T + S) { // canto: la miga se refleja hacia adentro de la foto
+          const s = (j - T) / S, w = Math.sin(a * 9 + p.n) * .008 + Math.sin(a * 23) * .006;
+          t = 1 - .16 * s;
+          f = 1 + (Math.sin(s * Math.PI * .9) * .045 - s * s * .09) + w * Math.sin(s * Math.PI);
+          y = .15 - .2 * (1 - Math.cos(s * Math.PI / 2 * 1.02)) - .04 * s;
+        } else { t = .84; f = 0; y = -.1; }
+        P.push(ca * q * f / mx, y, sa * q * f / mx * k);
+        U.push(c[0] + ca * q * t, 1 - (c[1] + sa * q * t));
+      }
+      for (let j = 0; j < rows - 1; j++) for (let i = 0; i < A; i++) {
+        const a = j * (A + 1) + i, b = a + A + 1;
+        I.push(a, a + 1, b, b, a + 1, b + 1);
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+      g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2));
+      g.setIndex(I);
+      const cut = I.length - A * 6; g.addGroup(0, cut, 0); g.addGroup(cut, A * 6, 1); // cara y canto con foto; base horneada lisa
+      g.computeVertexNormals();
+      const nm = g.attributes.normal; // cierra la costura
+      for (let j = 0; j < rows; j++) {
+        const a = j * (A + 1), b = a + A, v = new THREE.Vector3(nm.getX(a) + nm.getX(b), nm.getY(a) + nm.getY(b), nm.getZ(a) + nm.getZ(b)).normalize();
+        nm.setXYZ(a, v.x, v.y, v.z); nm.setXYZ(b, v.x, v.y, v.z);
+      }
+      for (let i = 0; i <= A; i++) nm.setXYZ(i, 0, 1, 0);
+      const tx = new THREE.Texture(ph);
+      tx.encoding = THREE.sRGBEncoding; tx.anisotropy = 4; tx.needsUpdate = true;
+      p.geo = g;
+      hx.drawImage(ph, 0, 0, 128, 128);
+      const im = hx.getImageData(0, 0, 128, 128).data, av = [0, 0, 0];
+      for (let i = 0; i < A; i++) {
+        const a = i / A * 6.28319, q = rad(i) * .93, o = (Math.round((c[1] + Math.sin(a) * q) * 127) * 128 + Math.round((c[0] + Math.cos(a) * q) * 127)) * 4;
+        for (let n = 0; n < 3; n++) av[n] += im[o + n] / 255 / A * .82;
+      }
+      p.mat = [new THREE.MeshStandardMaterial({ map: tx, roughness: .62, bumpMap: tx, bumpScale: .012 }),
+        new THREE.MeshStandardMaterial({ color: new THREE.Color(...av).convertSRGBToLinear(), roughness: .95 })];
+    }
+    const cookie = p => { const m = new THREE.Mesh(p.geo, p.mat); m.castShadow = m.receiveShadow = true; return m; };
+    const std = (color, roughness = .6) => new THREE.MeshStandardMaterial({ color: new THREE.Color(color).convertSRGBToLinear(), roughness });
+    const starShape = (R0, q = .45) => {
+      const s = new THREE.Shape();
+      for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? R0 * q : R0; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); }
+      return s;
+    };
+    const ready = R ? IT.reduce((q, p) => q.then(() => bake(p)).then(() => new Promise(requestAnimationFrame)), new Promise(ok => {
+      const go = new IntersectionObserver((e, o) => e.some(x => x.isIntersecting) && (o.disconnect(), ok()), { rootMargin: '1400px' });
+      ['#vitrina', '#torre', '#caja'].forEach(s => go.observe($(s)));
+    })) : null;
+
+    // --- Vitrina ---
+    let cur = 0, swap = () => { };
+    $('#vh').innerHTML = IT.map((p, i) => `<button type="button" data-i="${i}" aria-label="${p.short}" aria-pressed="false">${thumb(p)}</button>`).join('');
+    function pick(i) {
+      const old = cur; cur = (i + IT.length) % IT.length;
+      const p = IT[cur], s = $('#vitrina').style;
+      s.setProperty('--vc', p.l[0]); s.setProperty('--vt', p.l[1]);
+      $('#vn').textContent = p.short; $('#vd').textContent = p.desc; $('#vp').textContent = p.price;
+      $$('#vh button').forEach((b, k) => b.setAttribute('aria-pressed', k == cur));
+      if (!R) $('#v3').innerHTML = `<img src="${IMG[p.photo]}" alt="${p.name}">`;
+      swap(old, cur);
+    }
+    $('#vh').onclick = e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i); };
+    $('#vb').onclick = () => { $('#sp').value = IT[cur].name; location.hash = 'pedidos'; toast('Producto elegido: ' + IT[cur].name); };
+    pick(0);
+
+    function vitrina() {
+      const root = new THREE.Group(), bits = new THREE.Group();
+      let spin = 0, vel = 0, tilt = .98, tt = .98, drag = null, items = [];
+      const v = view($('#v3'), (dt, t) => {
+        if (!drag) { vel += ((reduce ? 0 : .32) - vel) * Math.min(1, dt * 1.6); tt += (.98 - tt) * dt * 1.2; }
+        spin += vel * dt; tilt += (tt - tilt) * Math.min(1, dt * 10);
+        items = items.filter(o => {
+          o.k = Math.min(1, o.k + dt * (reduce ? 9 : 1.25));
+          const e = o.out ? o.k * o.k * o.k : 1 - Math.pow(1 - o.k, 4);
+          o.g.position.x = o.out ? -o.dir * e * 9 : o.dir * (1 - e) * 9;
+          o.g.rotation.z = (o.out ? e : e - 1) * o.dir * 1.6;
+          o.g.rotation.x = tilt; o.m.rotation.y = spin + o.a;
+          o.g.position.y = reduce ? 0 : Math.sin(t * 1.2) * .05;
+          if (o.out && o.k == 1) { root.remove(o.g); return false; }
+          return true;
+        });
+        bits.children.forEach(b => {
+          const u = b.userData, w = u.a + t * u.v * (reduce ? 0 : 1), e = 1 - Math.pow(1 - (u.k = Math.min(1, u.k + dt * 1.1)), 3);
+          b.position.set(Math.cos(w) * u.r * e, u.y * e + Math.sin(t * .8 + u.a) * .1, Math.sin(w) * u.r * .8 * e);
+          b.rotation.set(t * u.v * 3 + u.a, t * u.v * 2, u.a);
+        });
+      }, (cam, w, h) => {
+        cam.position.set(0, 0, 10);
+        const n = w / h < 1;
+        cam.fov = n ? 32 : 28;
+        root.scale.setScalar(n ? clamp(w / h * 2.1, .8, 1.35) : 1.18);
+        root.position.y = n ? .42 : -.12;
+      });
+      v.sc.add(root); root.add(bits);
+      const G = {
+        crumb: new THREE.IcosahedronGeometry(.075, 0), block: new THREE.BoxGeometry(.2, .1, .17), puck: new THREE.CylinderGeometry(.13, .13, .05, 20),
+        stick: new THREE.CylinderGeometry(.035, .035, .42, 10), puffy: new THREE.SphereGeometry(.1, 18, 14), sprinkle: new THREE.CylinderGeometry(.022, .022, .15, 8),
+        chip: new THREE.ConeGeometry(.09, .13, 18), star: new THREE.ExtrudeGeometry(starShape(.12), { depth: .04, bevelEnabled: true, bevelSize: .012, bevelThickness: .012, bevelSegments: 2 })
+      };
+      const mats = {};
+      swap = (a, b) => {
+        const dir = b == (a + 1) % IT.length || b > a ? 1 : -1;
+        items.forEach(o => { if (!o.out) { o.out = true; o.k = 0; o.dir = dir; } });
+        const g = new THREE.Group(), m = cookie(IT[b]);
+        g.add(m); root.add(g); items.push({ g, m, k: 0, dir, a: -spin });
+        while (bits.children.length) bits.remove(bits.children[0]);
+        const kinds = IT[b].l[3];
+        for (let i = 0; i < 22; i++) {
+          const [n, c] = kinds[i % kinds.length], o = new THREE.Mesh(G[n], mats[n + c] || (mats[n + c] = std(c)));
+          const f = i / 22;
+          o.userData = { a: f * 6.283 * 3 + i, r: 1.5 + (i * 37 % 10) / 10 * 1.1, y: -1.15 + (i * 53 % 23) / 23 * 2.3, v: .06 + (i % 5) * .025, k: -f * .3 };
+          o.scale.setScalar(.8 + (i * 29 % 10) / 14);
+          bits.add(o);
+        }
+      };
+      swap(cur, cur);
+      const el = $('#v3');
+      el.onpointerdown = e => { drag = { x: e.clientX, y: e.clientY, t: performance.now() }; el.setPointerCapture(e.pointerId); };
+      el.onpointermove = e => {
+        if (!drag) return;
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y, n = performance.now(), dt = Math.max(8, n - drag.t) / 1000;
+        spin += dx * .009; vel = clamp(dx * .009 / dt, -9, 9) * .5; tt = clamp(tt + dy * .007, .12, 1.45);
+        drag = { x: e.clientX, y: e.clientY, t: n };
+      };
+      el.onpointerup = el.onpointercancel = () => { drag = null; };
+    }
+
+    // --- Torre ---
+    $('#tl').innerHTML = IT.map(p => `<li><span>${p.short}</span><span>${p.price}</span></li>`).join('');
+    $('#tb').textContent = `Pedir las siete · $${sum(IT)}`;
+    const msg = (t, list) => {
+      const q = {}; list.forEach(p => q[p.name] = (q[p.name] || 0) + 1);
+      return `Hola Aster Bakery, ${t}\n${Object.entries(q).map(([n, c]) => `• ${c} × ${n}`).join('\n')}\nTotal de galletas: $${sum(list)} MXN`;
+    };
+    $('#tb').onclick = () => wam(msg('quiero pedir las siete galletas:', IT));
+
+    function torre() {
+      const el = $('#torre'), li = $$('#tl li'), G = new THREE.Group(), N = IT.length, stp = .355, H = N * stp;
+      let sp = reduce ? 1 : 0, port = false;
+      const ms = IT.map((p, i) => { const m = cookie(p); m.userData.a = i * 1.7; G.add(m); return m; });
+      const cream = std(0xfff9f3, .35);
+      const pts = [[0, 0], [1.5, 0], [1.62, .06], [1.6, .1], [1.45, .04], [.3, -.04], [.16, -.2], [.14, -.75], [.3, -.95], [.85, -1.05], [.88, -1.12], [0, -1.12]].map(a => new THREE.Vector2(a[0], a[1]));
+      const plate = new THREE.Mesh(new THREE.LatheGeometry(pts, 72), cream);
+      cream.side = THREE.DoubleSide; plate.castShadow = plate.receiveShadow = true; plate.position.y = -.17; G.add(plate);
+      const top = new THREE.Mesh(new THREE.ExtrudeGeometry(starShape(.5, .5), { depth: .14, bevelEnabled: true, bevelSize: .05, bevelThickness: .05, bevelSegments: 5 }).translate(0, 0, -.07), std(0x5a3220, .35));
+      top.castShadow = true; G.add(top);
+      const fl = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ color: 0x492719, opacity: .2 }));
+      fl.rotation.x = -Math.PI / 2; fl.position.y = -1.29; fl.receiveShadow = true;
+      const v = view($('#t3'), (dt, t) => {
+        const b = el.getBoundingClientRect(), p = reduce ? 1 : clamp(-b.top / Math.max(1, b.height - innerHeight) * 1.12);
+        sp += (p - sp) * Math.min(1, dt * 7);
+        let n = -1;
+        ms.forEach((m, i) => {
+          const k = clamp((sp * (N + 1.3) - i + .75) / 1.0), f = 1 - k, land = i * stp;
+          m.position.y = land + f * f * 7 + Math.abs(Math.sin(k * Math.PI * 1)) * f * .4;
+          m.position.x = Math.sin(i * 2.3) * .07 + f * Math.sin(i * 1.9) * 1.1;
+          m.position.z = Math.cos(i * 1.7) * .06;
+          m.rotation.set(f * 1.25, m.userData.a + f * 4, f * .35 * (i % 2 ? 1 : -1));
+          m.visible = k > 0;
+          if (k > .8) n = i;
+        });
+        const k = clamp((sp * (N + 1.3) - N + .6) / .7), f = 1 - k;
+        top.visible = k > 0; top.position.y = H + .4 + f * f * 5; top.rotation.y = t * (reduce ? 0 : .7) + f * 6;
+        li.forEach((l, i) => { l.classList.toggle('on', i <= n); l.classList.toggle('now', i == n); });
+        G.rotation.y = sp * 2.4 + (reduce ? 0 : Math.sin(t * .4) * .08);
+        const d = port ? 13.2 : 12, y = (port ? 1.25 : 1) + (1 - sp) * .5;
+        v.cam.position.set(0, y + 2.1 + (1 - sp) * 2, d);
+        v.cam.lookAt(0, y - (port ? .05 : 0), 0);
+      }, (cam, w, h) => {
+        port = w / h < 1 || w < 861; cam.fov = port ? clamp(24 / Math.min(1, w / h * 1.55), 26, 38) : 31;
+        port ? cam.setViewOffset(w, h, 0, -h * .06, w, h) : cam.setViewOffset(w, h, -w * .2, 0, w, h);
+      });
+      v.sc.add(G, fl);
+    }
+
+    // --- Caja ---
+    const MAX = 6;
+    let slots = [0, 1, 2, 3, 4, 6], sync = () => { }, shut = () => { };
+    const inBox = () => slots.filter(s => s != null).map(s => IT[s]);
+    $('#cl').innerHTML = IT.map((p, i) => `<li>${thumb(p)}<b>${p.short}</b><span>${p.price}</span><span class="qt"><button type="button" data-i="${i}" data-d="-1" aria-label="Quitar ${p.short}">−</button><output></output><button type="button" data-i="${i}" data-d="1" aria-label="Agregar ${p.short}">+</button></span></li>`).join('');
+    function paint() {
+      const l = inBox();
+      $$('#cl li').forEach((e, i) => {
+        const c = slots.filter(s => s === i).length, [a, b] = $$('button', e);
+        $('output', e).textContent = c; a.disabled = !c; b.disabled = l.length >= MAX;
+      });
+      $('#ct').textContent = l.length ? `$${sum(l)} · ${l.length} de ${MAX}` : 'Caja vacía';
+      $('#cg').disabled = $('#cv0').disabled = !l.length;
+      sync();
+    }
+    $('#cl').onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const i = +b.dataset.i;
+      if (b.dataset.d > 0) { const k = slots.indexOf(null); if (k >= 0) slots[k] = i; } else slots[slots.lastIndexOf(i)] = null;
+      paint();
+    };
+    $('#cv0').onclick = () => { slots = Array(MAX).fill(null); paint(); };
+    $('#cg').onclick = () => { shut(); setTimeout(() => wam(msg('quiero pedir esta caja:', inBox())), R && !reduce ? 1100 : 0); };
+    paint();
+
+    async function caja() {
+      const W = 4.5, D = 6.7, H = 1, G = new THREE.Group(), pink = std(0xf3afc1, .7), inner = std(0xfff4ea, .9);
+      const wall = (w, h, d, x, y, z, m = pink) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; return o; };
+      const T = .1;
+      G.add(wall(W + T * 2, T, D + T * 2, 0, -T / 2, 0), wall(W, .02, D, 0, .012, 0, inner));
+      [-1, 1].forEach(s => G.add(
+        wall(T, H, D + T * 2, s * (W / 2 + T / 2), H / 2, 0), wall(W, H, T, 0, H / 2, s * (D / 2 + T / 2)),
+        wall(.02, H - .04, D, s * (W / 2 - .012), H / 2, 0, inner), wall(W, H - .04, .02, 0, H / 2, s * (D / 2 - .012), inner)
+      ));
+      const card = async (bg, dots) => {
+        const c = document.createElement('canvas'); c.width = 700; c.height = 1024; const x = c.getContext('2d');
+        x.fillStyle = bg; x.fillRect(0, 0, 700, 1024);
+        const star = (X, Y, r, a, f) => { x.fillStyle = f; x.beginPath(); for (let i = 0; i < 10; i++) { const w = a + i * Math.PI / 5, q = i % 2 ? r * .45 : r; x.lineTo(X + Math.cos(w) * q, Y + Math.sin(w) * q); } x.fill(); };
+        for (let j = 0; j < 11; j++) for (let i = 0; i < 8; i++) star(i * 100 + (j % 2 ? 50 : 0), j * 102, 15, i + j, dots);
+        x.fillStyle = '#fffdfa'; x.beginPath(); x.arc(350, 512, 290, 0, 7); x.fill(); x.clip();
+        x.globalCompositeOperation = 'multiply';
+        const l = await load(IMG.logo); x.drawImage(l, 120, 512 - 178, 460, 356);
+        const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
+        return new THREE.MeshStandardMaterial({ map: t, roughness: .75 });
+      };
+      const lid = new THREE.Group(); lid.position.set(0, H, -D / 2 - T);
+      const LD = D + T * 2, face = (m, y, rx) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(W + T * 1.6, LD - .04), m); o.rotation.x = rx; o.position.set(0, y, LD / 2); o.receiveShadow = true; return o; };
+      lid.add(wall(W + T * 2, T, LD, 0, T / 2, LD / 2), face(await card('#f6bccb', '#fff'), T + .006, -Math.PI / 2), wall(W + T * 2, .42, .06, 0, -.16, LD + .04));
+      const under = face(await card('#fde9ee', '#f3afc1'), -.006, Math.PI / 2); 
+      lid.add(under); G.add(lid);
+      const sh = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ color: 0x2a1208, opacity: .32 }));
+      sh.rotation.x = -Math.PI / 2; sh.position.y = -.11; sh.receiveShadow = true;
+      const live = Array(MAX).fill(null);
+      let open = 0, want = 1, mx = 0, tx = 0;
+      const v = view($('#c3'), (dt, t) => {
+        open += (want - open) * Math.min(1, dt * (reduce ? 60 : 4.2));
+        lid.rotation.x = -open * 1.92;
+        mx += (tx - mx) * Math.min(1, dt * 4);
+        G.rotation.y = -.32 + mx * .5 + (reduce ? 0 : Math.sin(t * .5) * .05);
+        G.children.slice().forEach(o => {
+          const u = o.userData; if (!u.c) return;
+          if (u.out) { u.k += dt * 2.2; o.position.y = u.y + u.k * u.k * 7; o.rotation.x += dt * 3; if (u.k > 1.3) G.remove(o); return; }
+          u.k = Math.min(1, u.k + dt * (reduce ? 60 : 1.5)); if (u.k < 0) { o.visible = false; return; }
+          o.visible = true;
+          const f = 1 - u.k, b = u.k < .72 ? 1 - (u.k / .72) ** 2 : 0, j = u.k >= .72 ? Math.sin((u.k - .72) / .28 * Math.PI) * .16 : 0;
+          o.position.y = u.y + b * 6 + j; o.rotation.set(b * 1.4 + .04 * u.s, u.a + f * 2, .05 * u.s);
+        });
+      }, (cam, w, h) => {
+        cam.fov = 30; const z = 1.14 * Math.max(1, 1 / Math.max(.6, w / h));
+        cam.position.set(0, 15.5 * z, 14.6 * z); cam.lookAt(0, 1.75, -1.5);
+      });
+      v.key.position.set(-5, 11, 5);
+      Object.assign(v.key.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 });
+      v.sc.add(G, sh);
+      let first = true;
+      sync = () => {
+        slots.forEach((s, i) => {
+          if (live[i] && live[i].userData.i === s) return;
+          if (live[i]) { live[i].userData.out = true; live[i].userData.k = 0; live[i] = null; }
+          if (s == null) return;
+          const o = cookie(IT[s]);
+          o.userData = { c: 1, i: s, y: .25, k: first ? -.35 * i - .4 : 0, a: i * 1.3, s: i % 2 ? 1 : -1 };
+          o.position.set((i % 2 ? 1 : -1) * 1.1, .25, (Math.floor(i / 2) - 1) * 2.18); o.scale.setScalar(1.0); o.visible = false;
+          live[i] = o; G.add(o); want = 1;
+        });
+        first = false;
+      };
+      const io3 = new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); sync(); } }, { threshold: .3 }); io3.observe($('#c3'));
+      shut = () => { want = 0; setTimeout(() => want = 1, 3200); };
+      $('#caja').addEventListener('pointermove', e => { if (!reduce) tx = e.clientX / innerWidth - .5; });
+    }
+
+    if (R) ready.then(() => { vitrina(); torre(); return caja(); }).then(() => requestAnimationFrame(frame)).catch(e => {
+      console.error(e); document.documentElement.classList.add('no3d'); R = null; pick(cur);
+    });
+  }
   </script>
 </body>
 
